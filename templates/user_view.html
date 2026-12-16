@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-title d-flex justify-content-between align-items-center">
+        <span>用户详情 · {{ user.name }}</span>
+        <span>
+            <a class="btn btn-warning btn-sm" href="{{ url_for('user_page.edit', uid=user.id) }}">修改</a>
+            <form class="del-form" method="post" action="{{ url_for('user_page.delete', uid=user.id) }}"
+                  onsubmit="return confirm('删除用户会同时清除其全部推荐记录，确认删除吗？');">
+                <button class="btn btn-danger btn-sm" type="submit">删除</button>
+            </form>
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('index_page.index') }}">返回列表</a>
+        </span>
+    </div>
+
+    <div class="p-3">
+        <table class="table table-sm">
+            <tbody>
+            <tr>
+                <td class="field-label" style="width:180px">用户编号</td>
+                <td class="field-text detail-text">{{ user.id }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">昵称</td>
+                <td class="field-text detail-text">{{ user.name }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">邮箱</td>
+                <td class="field-text detail-text">{{ user.email | dealNone }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">住址</td>
+                <td class="field-text detail-text">{{ user.addr | dealNone }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">收藏的房源编号</td>
+                <td class="field-text detail-text">{{ user.collect_id | dealNone }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">浏览过的房源编号</td>
+                <td class="field-text detail-text">{{ user.seen_id | dealNone }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">推荐记录数</td>
+                <td class="field-text detail-text">{{ records | length }} 条</td>
+            </tr>
+            </tbody>
+        </table>
+
+        {% if records %}
+        <h5 class="panel-title">该用户的推荐房源</h5>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead class="thead-light">
+                <tr>
+                    <th>ID</th>
+                    <th>房源ID</th>
+                    <th>房源标题</th>
+                    <th>小区</th>
+                    <th>商圈</th>
+                    <th>浏览次数</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.house_id }}</td>
+                    <td>{{ record.title | dealover }}</td>
+                    <td>{{ record.address }}</td>
+                    <td>{{ record.block }}</td>
+                    <td>{{ record.score }}</td>
+                    <td>
+                        <a class="btn btn-info op-btn" href="{{ url_for('recommend_page.view', rid=record.id) }}">查看</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

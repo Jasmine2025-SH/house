@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-title d-flex justify-content-between align-items-center">
+        <span>推荐记录详情 · #{{ record.id }}</span>
+        <span>
+            <a class="btn btn-warning btn-sm" href="{{ url_for('recommend_page.edit', rid=record.id) }}">修改</a>
+            <form class="del-form" method="post" action="{{ url_for('recommend_page.delete', rid=record.id) }}"
+                  onsubmit="return confirm('确认删除这条记录吗？删除后不可恢复。');">
+                <button class="btn btn-danger btn-sm" type="submit">删除</button>
+            </form>
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('index_page.index') }}">返回列表</a>
+        </span>
+    </div>
+
+    <div class="p-3">
+        <table class="table table-sm">
+            <tbody>
+            <tr>
+                <td class="field-label" style="width:180px">记录编号</td>
+                <td class="field-text">{{ record.id }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">用户</td>
+                <td class="field-text">
+                    {% if user %}
+                    {{ record.user_id }} - {{ user.name }}
+                    <a href="{{ url_for('user_page.view', uid=user.id) }}">查看该用户</a>
+                    {% else %}
+                    {{ record.user_id | dealNone }}（该用户已删除）
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td class="field-label">房源</td>
+                <td class="field-text">
+                    {% if house %}
+                    {{ record.house_id }} - {{ record.title }}
+                    <a href="{{ url_for('house_page.view', hid=house.id) }}">查看该房源</a>
+                    {% else %}
+                    {{ record.house_id | dealNone }}（该房源已删除）
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td class="field-label">小区</td>
+                <td class="field-text">{{ record.address | dealNone }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">商圈</td>
+                <td class="field-text">{{ record.block | dealNone }}</td>
+            </tr>
+            <tr>
+                <td class="field-label">浏览次数</td>
+                <td class="field-text">{{ record.score }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

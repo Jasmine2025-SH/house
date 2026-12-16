@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>二手好房</title>
+    <!-- Icon -->
+    <link rel="icon" href="/static/img/favicon.ico" type="image/x-icon"/>
+    <link rel="shortcut icon" href="/static/img/favicon.ico" type="image/x-icon"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/bootstrapValidator.min.css" rel="stylesheet">
+    <!-- Custom fonts for this template -->
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="/static/css/clean-blog.min.css" rel="stylesheet">
+
+    <style>
+        #mainNav {
+            background: #fff;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .page-body {
+            padding-top: 90px;
+        }
+
+        .site-heading h1 {
+            font-size: 40px;
+        }
+
+        /* 列表区块 */
+        .panel-title {
+            padding: 12px 0;
+            margin-bottom: 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: #2c3e50;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .panel-title .btn {
+            padding: 4px 14px;
+            font-size: 14px;
+        }
+
+        .panel-title span {
+            display: inline-block;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table th, .table td {
+            font-size: 14px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .table td.detail-text {
+            white-space: normal;
+        }
+
+        .panel {
+            margin: 0 0 30px 0;
+            background: #fff;
+            box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        /* 行内操作按钮 */
+        .op-btn {
+            padding: 2px 8px;
+            margin-right: 4px;
+            font-size: 12px;
+            border-radius: 2px;
+        }
+
+        .del-form {
+            display: inline-block;
+            margin: 0;
+        }
+
+        /* 详情/表单页 */
+        .field-label {
+            font-size: 14px;
+            color: #a4b0be;
+            font-weight: 300;
+        }
+
+        .field-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .detail-header {
+            padding: 10px 0 20px 0;
+            font-size: 20px;
+            color: #e74c3c;
+        }
+
+        /* 配套设施图标（图片来自 static/img，与 seed_data.py 的 facilities 取值一一对应） */
+        .icon {
+            width: 48px;
+            height: 45px;
+            margin: 0 auto 5px;
+            display: block;
+            background-repeat: no-repeat;
+        }
+
+        .icon-bx { background-image: url('/static/img/bx.png'); }
+        .icon-xyj { background-image: url('/static/img/xyj.png'); }
+        .icon-ds { background-image: url('/static/img/ds.png'); }
+        .icon-kt { background-image: url('/static/img/kt.png'); }
+        .icon-nq { background-image: url('/static/img/nq.png'); }
+        .icon-rsq { background-image: url('/static/img/rsq.png'); }
+        .icon-trq { background-image: url('/static/img/trq.png'); }
+        .icon-chuang { background-image: url('/static/img/chuang.png'); }
+        .icon-wifi { background-image: url('/static/img/wifi.png'); }
+        .icon-dt { background-image: url('/static/img/dt.png'); }
+
+        .facility-name {
+            font-size: 14px;
+            color: #a4b0be;
+            text-align: center;
+            display: block;
+        }
+
+        .facility-on {
+            color: #f1c40f;
+        }
+
+        /* login */
+        .m-header { padding: 10px 16px 2px; }
+
+        .login_form { margin-top: 150px; }
+
+        .form-info { font-size: 18px; color: #2c3e50; }
+
+        .switch-info { font-size: 14px; color: #2c3e50; }
+
+        .btn { padding: 10px 20px; border-radius: 2px; }
+    </style>
+</head>
+
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="/">二手好房</a>
+        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
+                data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
+                aria-label="Toggle navigation">
+            Menu
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">首页</a>
+                </li>
+
+                <li class="nav-item" id="user">
+                    {% if request.cookies.get('name') %}
+                    <!--处于登录状态：显示用户名，点击进入个人信息-->
+                    <a id="u_name" class="nav-link" href="/user/{{ request.cookies.get('name') }}">{{
+                        request.cookies.get('name') }}</a>
+                    {% else %}
+                    <!--未登录才显示登录、注册入口-->
+                    <a class="nav-link" data-toggle="modal" data-target="#login" href="javascript:void(0)">登录</a>
+                    <a class="nav-link" data-toggle="modal" data-target="#register" href="javascript:void(0)">注册</a>
+                    {% endif %}
+                </li>
+
+                {% if request.cookies.get('name') %}
+                <li class="nav-item">
+                    <a class="nav-link" id="logout" href="javascript:void(0)">退出登录</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container page-body">
+    <!-- 操作结果提示 -->
+    {% if msg %}
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ msg }}
+        <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-md-10 mx-auto">
+                <p class="copyright text-muted">Copyright &copy; 二手好房 2019</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+{% if not request.cookies.get('name') %}
+<!-- 注册窗口 -->
+<div class="modal fade login_form" id="register" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body m-header">
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-title">
+                <h1 class="text-center">注册</h1>
+            </div>
+            <div class="modal-body">
+                <form class="form-group" id="registeform" action="/register" method="post">
+                    <div class="form-group">
+                        <label class="form-info">用户名</label>
+                        <input class="form-control" name="username" type="text" placeholder="6-15位字母或数字">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-info">密码</label>
+                        <input class="form-control" name="password" type="password" placeholder="至少6位字母或数字">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-info">再次输入密码</label>
+                        <input class="form-control" name="confirmPassword" type="password"
+                               placeholder="至少6位字母或数字">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-info">邮箱</label>
+                        <input class="form-control" name="email" type="email" placeholder="例如:123@123.com">
+                    </div>
+                    <div class="text-right">
+                        <button class="btn btn-primary" id="registe-btn">提交</button>
+                        <button class="btn btn-danger" data-dismiss="modal">取消</button>
+                    </div>
+                    <a href="" data-toggle="modal" data-dismiss="modal" data-target="#login"
+                       class="switch-info">已有账号？点我登录</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 登录窗口 -->
+<div class="modal fade login_form" id="login" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body m-header">
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-title">
+                <h1 class="text-center">登录</h1>
+            </div>
+            <div class="modal-body">
+                <form class="form-group" id="loginform" action="/login" method="post">
+                    <div class="form-group">
+                        <label class="form-info">用户名</label>
+                        <input class="form-control" name="username" type="text">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-info">密码</label>
+                        <input class="form-control" name="password" type="password">
+                    </div>
+                    <div class="text-right">
+                        <button class="btn btn-primary" id="login-btn">登录</button>
+                        <button class="btn btn-danger" data-dismiss="modal">取消</button>
+                    </div>
+                    <a href="" data-toggle="modal" data-dismiss="modal" data-target="#register"
+                       class="switch-info">还没有账号？点我注册</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Bootstrap core JavaScript -->
+<script src="/static/vendor/jquery/jquery.min.js"></script>
+<script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/bootstrapValidator.min.js"></script>
+<script src="/static/js/login.js"></script>
+<script src="/static/js/clean-blog.min.js"></script>
+</body>
+
+</html>

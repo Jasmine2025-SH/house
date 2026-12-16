@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{# 配套设施与 static/img 图标的对应关系，与 seed_data.py 的 FACILITY_POOL 一致 #}
+{% set pool = [('冰箱','icon-bx'),('洗衣机','icon-xyj'),('电视','icon-ds'),('空调','icon-kt'),('暖气','icon-nq'),
+               ('热水器','icon-rsq'),('天然气','icon-trq'),('床','icon-chuang'),('宽带','icon-wifi'),('电梯','icon-dt')] %}
+<div class="panel">
+    <div class="panel-title d-flex justify-content-between align-items-center">
+        <span>房源详情 · {{ house.house_num | dealNone }}</span>
+        <span>
+            <a class="btn btn-warning btn-sm" href="{{ url_for('house_page.edit', hid=house.id) }}">修改</a>
+            <form class="del-form" method="post" action="{{ url_for('house_page.delete', hid=house.id) }}"
+                  onsubmit="return confirm('确认删除这条记录吗？删除后不可恢复。');">
+                <button class="btn btn-danger btn-sm" type="submit">删除</button>
+            </form>
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('index_page.index') }}">返回列表</a>
+        </span>
+    </div>
+
+    <div class="row no-gutters p-3">
+        <div class="col-lg-6 col-md-12">
+            <img class="img-fluid" src="/static/img/house-bg1.jpg" alt="{{ house.title }}">
+        </div>
+        <div class="col-lg-6 col-md-12 pl-lg-3">
+            <h4>{{ house.address }}&nbsp;{{ house.rooms }}</h4>
+            <div class="detail-header">￥&nbsp;{{ house.price }}/月</div>
+
+            <table class="table table-sm">
+                <tbody>
+                <tr>
+                    <td class="field-label" style="width:130px">房源标题</td>
+                    <td class="field-text">{{ house.title }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">基本属性</td>
+                    <td class="field-text">{{ house.rooms }} · {{ house.area }}平方米 · {{ house.direction | dealNone }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">所在位置</td>
+                    <td class="field-text">{{ house.region | dealNone }} - {{ house.block | dealNone }} - {{ house.address }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">租住类型</td>
+                    <td class="field-text">{{ house.rent_type | dealNone }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">交通条件</td>
+                    <td class="field-text">{{ house.traffic | dealNone }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">优势条件</td>
+                    <td class="field-text">{{ house.highlights | dealNone }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">周边配套</td>
+                    <td class="field-text">{{ house.matching | dealNone }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">公交出行</td>
+                    <td class="field-text">{{ house.travel | dealNone }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">房东</td>
+                    <td class="field-text">{{ house.landlord | dealNone }}　{{ house.phone_num | dealNone }}</td>
+                </tr>
+                <tr>
+                    <td class="field-label">发布信息</td>
+                    <td class="field-text">{{ house.publish_time | ts2str }}　浏览 {{ house.page_views }} 次</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="px-3 pb-3">
+        <h5 class="panel-title">房源配套设施</h5>
+        <div class="row">
+            {% for name, cls in pool %}
+            <div class="col-lg-2 col-4 text-center" style="padding:10px 0">
+                <span class="icon {{ cls }}"></span>
+                {% if name in facilities %}
+                <span class="facility-name facility-on">{{ name }}</span>
+                {% else %}
+                <span class="facility-name"><s>{{ name }}</s></span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

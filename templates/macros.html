@@ -1,0 +1,39 @@
+{# 首页三个列表公用的分页组件 #}
+{% macro pager(p, name) %}
+{% if p.pages > 1 %}
+<div class="d-flex justify-content-between align-items-center px-3 py-2 border-top">
+    <span class="field-text">共 {{ p.total }} 条 / 第 {{ p.page }}-{{ p.pages }} 页</span>
+    <ul class="pagination pagination-sm mb-0">
+        {% if p.has_prev %}
+        <li class="page-item">
+            <a class="page-link" href="{{ page_url(name, p.prev_num) }}">上一页</a>
+        </li>
+        {% endif %}
+        {% for num in p.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if num %}
+        <li class="page-item {% if num == p.page %}active{% endif %}">
+            <a class="page-link" href="{{ page_url(name, num) }}">{{ num }}</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% endif %}
+        {% endfor %}
+        {% if p.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="{{ page_url(name, p.next_num) }}">下一页</a>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+{% endif %}
+{% endmacro %}
+
+{# 每一行的固定操作：查看、修改、删除 #}
+{% macro actions(view_href, edit_href, del_href) %}
+<a class="btn btn-info op-btn" href="{{ view_href }}">查看</a>
+<a class="btn btn-warning op-btn" href="{{ edit_href }}">修改</a>
+<form class="del-form" method="post" action="{{ del_href }}"
+      onsubmit="return confirm('确认删除这条记录吗？删除后不可恢复。');">
+    <button type="submit" class="btn btn-danger op-btn">删除</button>
+</form>
+{% endmacro %}
